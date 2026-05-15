@@ -1,0 +1,9 @@
+{
+    "name":  "ai_browser_agent",
+    "description":  "AI Browser Agent Native Host - Terminal Operations",
+    "path":  "E:\\mycode\\AI_cajian\\ai-browser-agent\\native-host\\run.bat",
+    "type":  "stdio",
+    "allowed_origins":  [
+                            "chrome-extension://bacjnjdbdkgjhankljleopfoapoaadmk/"
+                        ]
+}

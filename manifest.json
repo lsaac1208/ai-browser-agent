@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "AI Browser Agent",
+  "version": "1.5.0",
+  "description": "对话式 AI 浏览器助手 - 标签页/书签/历史管理、页面自动化、数据提取、工作流、通知提醒、技能学习",
+  "permissions": [
+    "tabs",
+    "storage",
+    "bookmarks",
+    "history",
+    "contextMenus",
+    "notifications",
+    "downloads",
+    "alarms",
+    "scripting",
+    "sidePanel",
+    "debugger",
+    "cookies",
+    "tts",
+    "browsingData",
+    "readingList",
+    "management",
+    "topSites",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "optional_permissions": [],
+  "background": {
+    "service_worker": "background-sw.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "AI Browser Agent",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

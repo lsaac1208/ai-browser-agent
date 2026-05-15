@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head><title>生成图标</title></head>
+<body>
+<p>用这个页面生成 PNG 图标，或者直接用下面的方法：</p>
+<canvas id="c16" width="16" height="16"></canvas>
+<canvas id="c48" width="48" height="48"></canvas>
+<canvas id="c128" width="128" height="128"></canvas>
+<script>
+function drawIcon(canvas) {
+  const ctx = canvas.getContext('2d');
+  const s = canvas.width;
+  // 背景
+  ctx.fillStyle = '#1565c0';
+  ctx.beginPath();
+  ctx.roundRect(0, 0, s, s, s * 0.2);
+  ctx.fill();
+  // 文字
+  ctx.fillStyle = '#fff';
+  ctx.font = `bold ${s * 0.5}px sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('AI', s/2, s/2);
+}
+['c16','c48','c128'].forEach(id => {
+  const c = document.getElementById(id);
+  drawIcon(c);
+  // 右键保存为 PNG
+  const link = document.createElement('a');
+  link.download = `icon${c.width}.png`;
+  link.href = c.toDataURL();
+  link.textContent = `下载 ${c.width}x${c.width}`;
+  document.body.appendChild(link);
+  document.body.appendChild(document.createElement('br'));
+});
+</script>
+</body>
+</html>
